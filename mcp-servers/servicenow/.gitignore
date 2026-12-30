@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.plugin-id
+*-plugin.zip
+.DS_Store
+Thumbs.db
+.tunnel-id
