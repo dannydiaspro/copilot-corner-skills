@@ -1,0 +1,20 @@
+{
+  "name": "servicenow-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP server that connects Copilot Cowork to ServiceNow tickets",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "new-key": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('hex'))\"",
+    "build-plugin": "node build-plugin.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "express": "^5.2.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": { "fflate": "^0.8.2" }
+}

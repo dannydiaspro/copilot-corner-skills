@@ -1,0 +1,113 @@
+{
+  "tools": [
+    {
+      "name": "search_service_tickets",
+      "title": "Search service tickets",
+      "description": "List ServiceNow tickets, newest first, optionally for one customer. Each ticket includes the customer, priority, owner, dates, state and full timeline of internal work notes and customer-visible comments. All times are UTC. Several tickets from one customer may describe the same problem, and promises made in the notes may not have been kept.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "description": "Customer name, a person or a company. Omit for all customers.",
+            "type": "string",
+            "maxLength": 100
+          },
+          "only": {
+            "default": "open",
+            "description": "Which tickets to return.",
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "all"
+            ]
+          },
+          "limit": {
+            "default": 25,
+            "description": "Maximum tickets to return.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Search service tickets",
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_service_ticket",
+      "title": "Get one service ticket",
+      "description": "Get one ServiceNow ticket by number, with its full timeline of work notes and comments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,10}\\d{3,15}$",
+            "description": "Ticket number, e.g. INC0010001."
+          }
+        },
+        "required": [
+          "number"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Get one service ticket",
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "add_ticket_note",
+      "title": "Add a note to a service ticket",
+      "description": "Add a note to a ServiceNow ticket. 'internal' is a work note the customer can't see. 'customer' is a comment the customer can see and may be emailed. Only call this after the user has reviewed the exact text. This changes the ticket.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,10}\\d{3,15}$",
+            "description": "Ticket number, e.g. INC0010001."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "description": "The note text, in plain sentences."
+          },
+          "visibility": {
+            "default": "internal",
+            "description": "'internal' = work note, 'customer' = customer-visible comment.",
+            "type": "string",
+            "enum": [
+              "internal",
+              "customer"
+            ]
+          }
+        },
+        "required": [
+          "number",
+          "note"
+        ],
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "title": "Add a note to a service ticket",
+        "readOnlyHint": false,
+        "destructiveHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
